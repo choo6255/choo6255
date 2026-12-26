@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교사 묵상 · 25과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FCF4E8; --bg-2:#F8E9D5; --surface:#FFFDF9; --peach:#FCEADF; --peach-deep:#FBDFCC;
+    --ink:#3B322B; --ink-soft:#7A6A5C; --accent:#E88E74; --accent-strong:#D9755B;
+    --title:#8B5A44; --border:#F2C8B2; --border-soft:#F6DDCC;
+    --serif:'Gowun Batang','Nanum Myeongjo',serif;
+    --sans:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --display:'Jua','Apple SD Gothic Neo',sans-serif;
+    --fs-scale:1;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --bg:#221A15; --bg-2:#2A2019; --surface:#2E251E; --peach:#3A2D24;
+      --peach-deep:#43342A; --ink:#F1E6D8; --ink-soft:#C4B3A2; --accent:#EC9A80;
+      --accent-strong:#F2AC93; --title:#EAB48D; --border:#4E3B2E; --border-soft:#3E3025;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#221A15; --bg-2:#2A2019; --surface:#2E251E; --peach:#3A2D24;
+    --peach-deep:#43342A; --ink:#F1E6D8; --ink-soft:#C4B3A2; --accent:#EC9A80;
+    --accent-strong:#F2AC93; --title:#EAB48D; --border:#4E3B2E; --border-soft:#3E3025;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+    background-attachment:fixed; color:var(--ink); font-family:var(--serif);
+    -webkit-text-size-adjust:100%; line-height:1.9;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px calc(48px + env(safe-area-inset-bottom));}
+  .fs-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:flex-end;
+    gap:8px;padding:10px 2px;background:linear-gradient(180deg,var(--bg) 60%,transparent);}
+  .fs-bar .lbl{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);margin-right:2px;letter-spacing:.02em;}
+  .fs-btn{font-family:var(--display);border:1.5px solid var(--border);background:var(--surface);
+    color:var(--title);width:38px;height:38px;border-radius:12px;font-size:16px;cursor:pointer;
+    display:grid;place-items:center;line-height:1;transition:transform .08s ease,background .15s ease;
+    -webkit-tap-highlight-color:transparent;}
+  .fs-btn:active{transform:scale(.92);background:var(--peach);}
+  .fs-btn:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;}
+  .fs-btn.reset{font-size:15px;width:auto;padding:0 12px;}
+  .masthead{text-align:center;padding:14px 0 6px;}
+  .eyebrow{font-family:var(--sans);font-size:13px;color:var(--accent-strong);letter-spacing:.14em;}
+  .title{font-family:var(--display);color:var(--title);font-size:clamp(46px,15vw,68px);
+    line-height:1.02;margin:6px 0 2px;letter-spacing:.01em;}
+  .title-underline{display:block;margin:2px auto 0;width:min(220px,62%);height:14px;}
+  .title-underline path{stroke:var(--accent);stroke-width:5;fill:none;stroke-linecap:round;opacity:.85;}
+  .kicker{font-family:var(--sans);font-size:14px;color:var(--ink-soft);margin-top:12px;}
+  .scripture{margin:22px 0 6px;background:var(--peach);border:1.5px solid var(--border);
+    border-radius:18px;padding:16px 18px;text-align:center;}
+  .scripture .s-label{font-family:var(--sans);font-size:13px;color:var(--accent-strong);margin-bottom:6px;}
+  .scripture .s-ref{font-family:var(--display);color:var(--title);font-size:calc(24px * var(--fs-scale));line-height:1.3;}
+  .card{background:var(--surface);border:1.5px solid var(--border-soft);border-radius:22px;
+    padding:22px 20px 24px;margin-top:18px;box-shadow:0 6px 20px rgba(150,90,55,.06);}
+  .card h2{font-family:var(--display);color:var(--title);font-size:calc(21px * var(--fs-scale));
+    margin:0 0 4px;display:flex;align-items:center;gap:9px;}
+  .card h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;}
+  .head-rule{height:1.5px;background:repeating-linear-gradient(90deg,var(--border) 0 9px,transparent 9px 16px);
+    margin:12px 0 16px;border:0;}
+  .meditation p{font-size:calc(16.5px * var(--fs-scale));color:var(--ink);margin:0 0 1.2em;
+    word-break:keep-all;text-align:justify;}
+  .meditation p:last-child{margin-bottom:0;}
+  .meditation p.closing{background:var(--peach);border-radius:14px;padding:15px 16px;margin-top:20px;}
+  .prayer ul{list-style:none;margin:0;padding:0;}
+  .prayer li{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;background:var(--peach);
+    border-radius:15px;margin-bottom:11px;font-size:calc(15.5px * var(--fs-scale));color:var(--ink);word-break:keep-all;}
+  .prayer li:last-child{margin-bottom:0;}
+  .prayer .mark{flex:none;font-size:calc(18px * var(--fs-scale));line-height:1.5;filter:saturate(.9);}
+  footer{text-align:center;margin-top:30px;padding-top:22px;border-top:1.5px dashed var(--border);}
+  footer .church{font-family:var(--display);color:var(--title);font-size:19px;}
+  footer .lesson{font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  footer .maker{font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:18px;text-align:right;}
+  .fade-in{animation:rise .6s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){.fade-in{animation:none;}.fs-btn{transition:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fs-bar">
+    <span class="lbl">글자 크기</span>
+    <button class="fs-btn" id="fs-minus" aria-label="글자 작게">가−</button>
+    <button class="fs-btn reset" id="fs-reset" aria-label="글자 크기 기본으로">기본</button>
+    <button class="fs-btn" id="fs-plus" aria-label="글자 크게">가＋</button>
+  </div>
+
+  <main class="fade-in">
+    <header class="masthead">
+      <div class="eyebrow">오늘의 말씀 · 함께해요</div>
+      <h1 class="title">교사 묵상</h1>
+      <svg class="title-underline" viewBox="0 0 220 14" aria-hidden="true">
+        <path d="M6 9 C 55 3, 100 12, 150 5 S 210 8, 214 6"/>
+      </svg>
+      <div class="kicker">선생님을 위한 한 주의 묵상</div>
+    </header>
+
+    <section class="scripture">
+      <div class="s-label">25과 본문 말씀</div>
+      <div class="s-ref">사도행전 2:4</div>
+    </section>
+
+    <article class="card meditation">
+      <h2>말씀 묵상</h2>
+      <hr class="head-rule">
+      <p>사랑하는 선생님들, 예수님은 하늘로 오르시기 전 제자들에게 성령님을 보내 주겠다고 약속하셨습니다. 제자들은 그 말씀을 붙들고 예루살렘을 떠나지 않은 채 함께 기도하며 기다렸습니다. 마침내 오순절, 하늘에서 급하고 강한 바람 같은 소리가 나고 불의 혀처럼 갈라지는 것이 각 사람 위에 임했습니다. 제자들은 성령님이 말하게 하시는 대로 다른 언어들로 말하기 시작했습니다. 약속대로 오신 성령님이 교회를 세우신 날입니다.</p>
+
+      <p>교회의 시작에는 사람의 능력이 아니라 하나님의 약속이 있었습니다. 예수님을 세 번이나 모른다고 했던 베드로가 사람들 앞에 일어섰습니다. 새 술에 취했다는 조롱에도 물러서지 않고, 십자가에 못 박히신 예수님을 하나님이 살리시고 주와 그리스도가 되게 하셨다고 선포했습니다. 그날 회개하고 세례를 받은 사람이 삼천 명이나 되었습니다. 베드로의 말솜씨가 아니라 성령님이 하신 일이었습니다.</p>
+
+      <p>오순절에 오신 성령님은 지금 우리와도 함께하십니다. 우리가 예수님을 믿고 교회로 모이는 것도 성령님이 하신 일입니다. 그런데 반을 맡아 섬기다 보면 성령님을 의지하기보다 내 힘으로 먼저 애쓸 때가 있습니다. 잘 가르쳐야 한다는 부담에 기도보다 걱정이 앞서기도 합니다. 제자들은 약속을 믿고 기도하며 기다렸습니다. 우리에게는 그 약속대로 이미 오신 성령님이 계십니다. 그래서 걱정을 내려놓고 기도할 수 있습니다.</p>
+
+      <p>성령님은 우리 반에서도 일하십니다. 베드로가 전한 말씀으로 사람들의 마음을 움직이신 성령님이, 선생님이 전하는 말씀으로 아이들의 마음을 움직이십니다. 당장 눈에 보이는 변화가 없어도 낙심하지 않아도 됩니다. 아이들이 예수님을 나의 주님으로 고백하게 되는 것도 성령님이 하시는 일이기 때문입니다. 성령님은 그렇게 예수님을 믿고 고백하는 사람들로 지금도 교회를 세워 가십니다.</p>
+
+      <p class="closing">이번 한 주, 지금도 교회를 세워 가시는 성령님을 의지하며 우리 교회와 우리 반을 위해 기도합시다. 약속대로 오신 성령님이 선생님들과 늘 함께하시고, 선생님이 전하는 말씀을 통해 우리 아이들이 예수님을 주와 그리스도로 고백하기를 축복합니다.</p>
+    </article>
+
+    <section class="card prayer">
+      <h2>기도 제목</h2>
+      <hr class="head-rule">
+      <ul>
+        <li><span class="mark">🙏</span><span>약속대로 성령님을 보내 교회를 세우신 하나님, 우리 교회를 계속 세워 주소서.</span></li>
+        <li><span class="mark">🙏</span><span>내 힘으로 애쓰며 걱정하던 마음을 내려놓고, 함께하시는 성령님을 의지하며 기도하게 하소서.</span></li>
+        <li><span class="mark">🙏</span><span>성령님이 말씀으로 우리 아이들의 마음을 움직이셔서, 예수님을 주와 그리스도로 고백하게 하소서.</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <div class="church">꿈꾸는교회 유년부</div>
+      <div class="maker">제작 추영명 목사</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    var MIN=0.85, MAX=1.6, STEP=0.1, DEF=1;
+    var scale=DEF;
+    try{ var s=localStorage.getItem('gyosa-fs'); if(s){ scale=parseFloat(s)||DEF; } }catch(e){}
+    function clamp(v){ return Math.min(MAX, Math.max(MIN, Math.round(v*100)/100)); }
+    function apply(){
+      root.style.setProperty('--fs-scale', scale);
+      try{ localStorage.setItem('gyosa-fs', scale); }catch(e){}
+    }
+    apply();
+    document.getElementById('fs-minus').addEventListener('click',function(){ scale=clamp(scale-STEP); apply(); });
+    document.getElementById('fs-plus').addEventListener('click',function(){ scale=clamp(scale+STEP); apply(); });
+    document.getElementById('fs-reset').addEventListener('click',function(){ scale=DEF; apply(); });
+  })();
+</script>
+</body>
+</html>
